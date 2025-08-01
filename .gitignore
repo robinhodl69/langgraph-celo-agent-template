@@ -1,0 +1,23 @@
+# Ignore Python and Node environments globally
+**/__pycache__/
+**/*.pyc
+**/venv/
+**/.venv/
+**/node_modules/
+**/dist/
+**/build/
+
+# Ignore environment files globally
+**/.env
+**/.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDE/editor folders
+.idea/
+.vscode/
