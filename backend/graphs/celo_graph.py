@@ -3,11 +3,11 @@
 LangGraph Celo agent graph: input node, LLM node, and modular imports.
 """
 from typing import Dict, Any
-from graphs.nodes.response_node import response_node
-from graphs.nodes.balance_node import get_balance_node
-from graphs.nodes.transfer_node import transfer_token_node
-from graphs.nodes.public_address_node import get_public_address_node
-from graphs.router.intent_router import tool_router_node
+from .nodes.response_node import response_node
+from .nodes.balance_node import get_balance_node
+from .nodes.transfer_node import transfer_token_node
+from .nodes.public_address_node import get_public_address_node
+from .router.intent_router import tool_router_node
 
 from typing import Dict, Any
 
@@ -28,8 +28,8 @@ def input_node(message: str, state: Dict[str, Any]) -> Dict[str, Any]:
     return state
 
 # LLM node: invokes Anthropic or OpenAI based on configuration
-import os
 from agent_config import SYSTEM_PROMPT
+from config import AI_PROVIDER, ANTHROPIC_API_KEY, OPENAI_API_KEY, GROK_API_KEY
 
 def llm_node(state: Dict[str, Any]) -> Dict[str, Any]:
     """
@@ -39,7 +39,7 @@ def llm_node(state: Dict[str, Any]) -> Dict[str, Any]:
     Returns:
         Dict[str, Any]: Updated state with LLM response appended
     """
-    ai_provider = os.getenv("AI_PROVIDER", "anthropic").lower()
+    ai_provider = AI_PROVIDER
     messages = state.get("messages", [])
     response = None
 
@@ -69,7 +69,7 @@ def llm_node(state: Dict[str, Any]) -> Dict[str, Any]:
         try:
             import requests
             import logging
-            api_key = os.getenv("ANTHROPIC_API_KEY")
+            api_key = ANTHROPIC_API_KEY
             url = "https://api.anthropic.com/v1/messages"
             user_prompt = "\n\n".join([msg["content"] for msg in user_messages])
             payload = {
@@ -108,7 +108,7 @@ def llm_node(state: Dict[str, Any]) -> Dict[str, Any]:
     elif ai_provider == "openai":
         try:
             import openai
-            openai.api_key = os.getenv("OPENAI_API_KEY")
+            openai.api_key = OPENAI_API_KEY
             prompt = "\n\n".join([msg["content"] for msg in user_messages])
             completion = openai.ChatCompletion.create(
                 model="gpt-4",
@@ -119,7 +119,7 @@ def llm_node(state: Dict[str, Any]) -> Dict[str, Any]:
         except Exception as e:
             response = f"OpenAI error: {str(e)}"
     elif ai_provider == "grok":
-        grok_api_key = os.getenv("GROK_API_KEY")
+        grok_api_key = GROK_API_KEY
         prompt = "\n\n".join([msg["content"] for msg in user_messages])
         response = "Grok integration is not yet implemented."
     else:
@@ -127,15 +127,4 @@ def llm_node(state: Dict[str, Any]) -> Dict[str, Any]:
     # Add the response to the state before returning
     state["response"] = response if response else "No response available."
     return state
-"""
-LangGraph graph definition for Celo agent.
-Provides input_node and LLM node, and imports modular nodes and router.
-"""
-from typing import Dict, Any
-
-from graphs.nodes.response_node import response_node
-from graphs.nodes.balance_node import get_balance_node
-from graphs.nodes.transfer_node import transfer_token_node
-from graphs.nodes.public_address_node import get_public_address_node
-from graphs.router.intent_router import tool_router_node
 

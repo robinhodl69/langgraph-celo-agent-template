@@ -1,32 +1,18 @@
 // components/ChatBox.tsx
 // ChatBox component: controlled input, message list, calls sendMessage()
 import React, { useState } from 'react';
-import { sendMessage } from '../api/agent';
-
-interface Message {
-  sender: 'user' | 'agent';
-  text: string;
-}
+import { useChatAgent } from '../hooks/useChatAgent';
 
 export default function ChatBox() {
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [loading, setLoading] = useState(false);
+  const { messages, loading, sendMessage } = useChatAgent();
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) return;
-    const userMsg: Message = { sender: 'user', text: input };
-    setMessages((msgs) => [...msgs, userMsg]);
-    setLoading(true);
-    try {
-      const agentReply = await sendMessage(input);
-      setMessages((msgs) => [...msgs, { sender: 'agent', text: agentReply }]);
-    } catch (err) {
-      setMessages((msgs) => [...msgs, { sender: 'agent', text: 'Error: Could not get response.' }]);
-    }
+    
+    await sendMessage(input);
     setInput('');
-    setLoading(false);
   };
 
   return (

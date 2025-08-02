@@ -4,13 +4,13 @@ Handles errors and appends results.
 """
 from typing import Dict, Any
 from tools.get_balance import get_balance_tool
+from config import PUBLIC_ADDRESS
 
 def get_balance_node(state: Dict[str, Any]) -> Dict[str, Any]:
-    import os
     address = state.get("address") or state.get("recipient")
     if not address:
-        # Fallback: use public address from .env if available
-        env_address = os.getenv("PUBLIC_ADDRESS")
+        # Fallback: use public address from config if available
+        env_address = PUBLIC_ADDRESS
         if env_address:
             address = env_address
     if not address:

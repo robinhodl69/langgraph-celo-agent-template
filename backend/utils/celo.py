@@ -4,13 +4,9 @@ Handles RPC connections, balance queries, and ERC-20 token transfers.
 Designed for extensibility and integration with agent tools and nodes.
 """
 
-import os
 from typing import Optional
 from web3 import Web3
-from dotenv import load_dotenv
-
-# Load environment variables
-load_dotenv()
+from config import CELO_RPC_URL, PRIVATE_KEY, PUBLIC_ADDRESS, ERC20_CONTRACT_ADDRESS
 
 
 class CeloConnection:
@@ -21,12 +17,10 @@ class CeloConnection:
     
     def __init__(self):
         """Initialize connection to Celo RPC endpoint."""
-        from dotenv import load_dotenv
-        load_dotenv()
-        self.rpc_url = os.getenv("CELO_RPC_URL")
-        self.private_key = os.getenv("PRIVATE_KEY")
-        self.public_address = os.getenv("PUBLIC_ADDRESS")
-        self.erc20_contract_address = os.getenv("ERC20_CONTRACT_ADDRESS")
+        self.rpc_url = CELO_RPC_URL
+        self.private_key = PRIVATE_KEY
+        self.public_address = PUBLIC_ADDRESS
+        self.erc20_contract_address = ERC20_CONTRACT_ADDRESS
         
         if not self.rpc_url:
             raise ValueError("CELO_RPC_URL environment variable is required")
