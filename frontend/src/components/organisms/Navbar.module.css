@@ -1,0 +1,96 @@
+/* Navbar Styles - Following Brand Guide NAVBAR specs */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--navbar-height);
+  width: 100%;
+  padding: 0 var(--spacing-md);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-dropdown);
+}
+
+/* Left section - Logo */
+.navbarLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Center section - Title or navigation label */
+.navbarCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  max-width: 600px;
+  margin: 0 var(--spacing-md);
+}
+
+.navbarTitle {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+  text-align: center;
+}
+
+/* Right section - Nav links */
+.navbarRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/* Mobile hamburger menu button */
+.mobileMenuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-colors);
+}
+
+.mobileMenuButton:hover {
+  background-color: var(--color-surface);
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .navbarCenter {
+    margin: 0 var(--spacing-sm);
+  }
+  
+  .navbarTitle {
+    font-size: var(--font-size-base);
+  }
+  
+  .mobileMenuButton {
+    display: flex;
+  }
+}
+
+/* Navbar variants */
+.navbar.transparent {
+  background-color: transparent;
+  border-bottom: none;
+}
+
+.navbar.elevated {
+  box-shadow: var(--shadow-general);
+}

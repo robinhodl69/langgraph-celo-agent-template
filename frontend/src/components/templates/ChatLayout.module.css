@@ -1,0 +1,35 @@
+/* Chat Layout Template - Simple container */
+
+.chatLayout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-sans);
+  overflow: hidden; /* Prevent any scrolling */
+}
+
+.chatLayoutMain {
+  flex: 1;
+  padding: var(--spacing-md);
+  min-height: 0; /* Critical for flex shrinking */
+  overflow: hidden; /* Prevent overflow */
+}
+
+/* Responsive - maintain no scroll */
+@media (max-width: 768px) {
+  .chatLayoutMain {
+    padding: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .chatLayoutMain {
+    padding: var(--spacing-xs);
+  }
+}

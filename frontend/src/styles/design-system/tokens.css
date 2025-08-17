@@ -1,0 +1,60 @@
+/* Design Tokens - Celo Agent Brand Guide */
+:root {
+  /* Colors - Brand Guide */
+  --color-primary: #35D07F;        /* Primary (action) */
+  --color-accent: #FCFF52;         /* Accent (highlight) */
+  --color-background: #0B0B0B;     /* Background (page) */
+  --color-surface: #1A1A1A;       /* Surface (cards/containers) */
+  --color-border: #2E2E2E;        /* Border (dividers) */
+  --color-text: #FFFFFF;          /* Text (default) */
+  --color-text-muted: #A0A0A0;    /* Text Muted */
+  --color-success: #329F3B;       /* Success */
+  --color-error: #E55039;         /* Error */
+
+  /* Typography - Brand Guide */
+  --font-family-sans: "Inter", Helvetica, sans-serif;        /* Sans (body) */
+  --font-family-display: "Work Sans", Helvetica, sans-serif; /* Display (titles) */
+  
+  /* Font weights */
+  --font-weight-normal: 400;       /* normal body text */
+  --font-weight-medium: 500;       /* subtitles / labels */
+  --font-weight-semibold: 600;     /* section headings and buttons */
+
+  /* Font sizes */
+  --font-size-xs: 0.75rem;         /* 12px */
+  --font-size-sm: 0.875rem;        /* 14px */
+  --font-size-base: 1rem;          /* 16px */
+  --font-size-lg: 1.125rem;        /* 18px */
+  --font-size-xl: 1.25rem;         /* 20px */
+  --font-size-2xl: 1.5rem;         /* 24px */
+
+  /* Spacing Scale - Brand Guide (REM) */
+  --spacing-xs: 0.25rem;           /* 4px */
+  --spacing-sm: 0.5rem;            /* 8px */
+  --spacing-md: 1rem;              /* 16px */
+  --spacing-lg: 1.5rem;            /* 24px */
+  --spacing-xl: 2rem;              /* 32px */
+  --spacing-2xl: 3rem;             /* 48px */
+
+  /* Border Radii - Brand Guide (PX) */
+  --radius-sm: 4px;                /* Small elements */
+  --radius-md: 8px;                /* Message bubbles */
+  --radius-lg: 12px;               /* Large containers/chat */
+
+  /* Elevation - Brand Guide */
+  --shadow-general: 0 4px 8px rgba(0, 0, 0, 0.35); /* applied sparingly on cards, modals */
+
+  /* Component specific sizes - Brand Guide */
+  --navbar-height: 56px;           /* Navbar height */
+  --message-max-width: 80%;        /* Message bubble max-width */
+
+  /* Z-index scale */
+  --z-dropdown: 1000;
+  --z-modal: 2000;
+  --z-tooltip: 3000;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.5s ease;
+}

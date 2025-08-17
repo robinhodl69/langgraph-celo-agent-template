@@ -1,0 +1,19 @@
+/* Light Theme - Future implementation */
+[data-theme="light"] {
+  /* Light theme color overrides */
+  --color-primary: #35D07F;        /* Keep brand primary */
+  --color-accent: #E6B800;         /* Darker accent for light bg */
+  --color-background: #FFFFFF;     /* Light background */
+  --color-surface: #F8F9FA;       /* Light surface */
+  --color-border: #E5E7EB;        /* Light border */
+  --color-text: #111827;          /* Dark text */
+  --color-text-muted: #6B7280;    /* Muted text */
+  --color-success: #059669;       /* Success green */
+  --color-error: #DC2626;         /* Error red */
+
+  /* Light theme shadows */
+  --shadow-general: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.15);
+
+  color-scheme: light;
+}

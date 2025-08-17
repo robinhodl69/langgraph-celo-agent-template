@@ -1,0 +1,31 @@
+/* Dark Theme - Celo Agent Brand Guide */
+[data-theme="dark"] {
+  /* Override tokens for dark theme (current default) */
+  --color-primary: #35D07F;
+  --color-accent: #FCFF52;
+  --color-background: #0B0B0B;
+  --color-surface: #1A1A1A;
+  --color-border: #2E2E2E;
+  --color-text: #FFFFFF;
+  --color-text-muted: #A0A0A0;
+  --color-success: #329F3B;
+  --color-error: #E55039;
+
+  /* Dark theme specific shadows */
+  --shadow-general: 0 4px 8px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Default dark theme (no data-theme attribute) */
+:root {
+  color-scheme: dark;
+}
+
+/* Dark theme body styling */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+}

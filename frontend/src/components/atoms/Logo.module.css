@@ -1,0 +1,35 @@
+/* Logo Component Styles */
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-background);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  transition: var(--transition-colors);
+}
+
+.logo:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 90%, white);
+  transform: scale(1.05);
+  transition: var(--transition-transform);
+}
+
+/* Sizes */
+.logo.small {
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-base);
+}
+
+.logo.large {
+  width: 48px;
+  height: 48px;
+  font-size: var(--font-size-xl);
+}
