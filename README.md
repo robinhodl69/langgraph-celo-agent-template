@@ -1,4 +1,4 @@
-# CLang - LangGraph Celo Agent Template
+# cLang - LangGraph Celo Agent Template
 
 A professional, modular template for building AI agents with LangGraph that interact with the Celo blockchain. Features a modern React frontend with Atomic Design principles and a robust FastAPI backend.
 
