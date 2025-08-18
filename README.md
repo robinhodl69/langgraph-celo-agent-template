@@ -7,7 +7,7 @@ A professional, modular template for building AI agents with LangGraph that inte
 This template provides a scalable foundation for creating Web3 AI agents that can:
 - Query token balances on Celo blockchain
 - Transfer ERC-20 tokens
-- Interact with users through a professional chat interface
+- Interact with users through a chat interface
 - Handle complex blockchain operations through natural language
 
 Built with professional development practices - modular architecture, TypeScript, CSS Modules, and comprehensive error handling.
@@ -57,7 +57,7 @@ cp .env.example .env
 #   CELO_RPC_URL=https://alfajores-forno.celo-testnet.org
 #   PRIVATE_KEY=0x...  # Your Celo wallet private key
 #   PUBLIC_ADDRESS=0x...  # Your Celo wallet address
-#   ERC20_CONTRACT_ADDRESS=0x874069Fa1Eb16D44d622F2e0Ca25eeA172369bC1  # cUSD testnet
+#   ERC20_CONTRACT_ADDRESS=0x874069Fa1Eb16D44d622F2e0Ca25eeA172369bC1  # CELO testnet
 
 # Start the backend server
 uvicorn server.api:app --reload
